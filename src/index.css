@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Deep navy-black backdrop with diagonal purple & blue light streaks matching reference */
+.ump-backdrop {
+  background-color: #05060f;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 85% 78%, rgba(147, 51, 234, 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 15% 88%, rgba(37, 99, 235, 0.22) 0%, transparent 45%);
+}
+
+/* Main dark glassmorphic panel matching the reference card */
+.ump-glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 27, 58, 0.68) 0%,
+    rgba(13, 17, 38, 0.78) 55%,
+    rgba(17, 19, 46, 0.82) 100%
+  );
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid rgba(139, 92, 246, 0.34);
+  box-shadow:
+    0 24px 64px -18px rgba(0, 0, 0, 0.8),
+    0 0 36px -12px rgba(124, 58, 237, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Inner glass field / dropdown trigger */
+.ump-glass-field {
+  background: rgba(19, 24, 54, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 224, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ump-glass-field:hover {
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+/* Purple glowing primary CTA button */
+.ump-cta-button {
+  background: linear-gradient(90deg, #7c3aed 0%, #9333ea 52%, #6366f1 100%);
+  box-shadow:
+    0 10px 30px -6px rgba(147, 51, 234, 0.65),
+    0 0 24px -4px rgba(124, 58, 237, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.ump-cta-button:hover {
+  background: linear-gradient(90deg, #8b5cf6 0%, #a855f7 52%, #818cf8 100%);
+  box-shadow:
+    0 12px 34px -4px rgba(168, 85, 247, 0.75),
+    0 0 30px -2px rgba(139, 92, 246, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+/* Active OS pill highlight */
+.ump-os-active {
+  background: linear-gradient(90deg, #7c3aed 0%, #9333ea 100%);
+  box-shadow:
+    0 0 24px rgba(147, 51, 234, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle dark scrollbar inside dropdown lists */
+.ump-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.ump-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 20, 44, 0.4);
+}
+.ump-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.42);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private Google-authenticated player profile for UMP BHAI",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Google account display name",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google email address",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Google profile photo URL",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user profile was first created"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest Google sign-in"
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoUrl", "createdAt", "lastLoginAt"]
+    },
+    "SavedDeviceProfile": {
+      "title": "SavedDeviceProfile",
+      "description": "Player's saved smartphone + Free Fire edition preset synced to their account",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Verified device identifier from catalog",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "brand": {
+          "type": "string",
+          "description": "Smartphone brand name",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "model": {
+          "type": "string",
+          "description": "Smartphone model name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "gameEdition": {
+          "type": "string",
+          "description": "Selected Free Fire edition",
+          "enum": ["Free Fire India", "Free Fire MAX"],
+          "minLength": 13,
+          "maxLength": 30
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the device preset was saved"
+        }
+      },
+      "required": ["userId", "deviceId", "brand", "model", "gameEdition", "savedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private authenticated player profile document (owner read/write only; no list access)"
+    },
+    "/users/{userId}/savedProfiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/SavedDeviceProfile"
+      },
+      "description": "Owner-isolated subcollection of recent generated device sensitivity presets"
+    }
+  }
+}

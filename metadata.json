@@ -1,0 +1,6 @@
+{
+  "name": "FF India Sensei — UMP BHAI",
+  "description": "UMP BHAI Free Fire India and Free Fire MAX sensitivity generator with device-specific settings, DPI guidance, fire button size, and smooth gameplay tips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
