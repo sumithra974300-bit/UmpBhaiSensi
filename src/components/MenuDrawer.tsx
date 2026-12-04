@@ -82,40 +82,25 @@ export function MenuDrawer({
           </div>
 
           {/* Signed-in Google User Summary */}
-          <div className="ump-glass-field rounded-xl p-3 flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2.5 min-w-0">
-              {safePhoto ? (
-                <img
-                  src={safePhoto}
-                  alt={user.displayName || 'Google account avatar'}
-                  referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover border border-purple-400/50 shrink-0"
-                />
-              ) : (
-                <div className="w-9 h-9 rounded-full bg-purple-600/35 border border-purple-400/50 flex items-center justify-center text-xs font-bold text-white shrink-0">
-                  {initialLetter}
-                </div>
-              )}
-              <div className="min-w-0">
-                <div className="text-xs font-bold text-white truncate">
-                  {user.displayName || 'Player'}
-                </div>
-                <div className="text-[11px] text-slate-400 truncate">{user.email}</div>
+          <div className="ump-glass-field rounded-xl p-3 flex items-center gap-2.5">
+            {safePhoto ? (
+              <img
+                src={safePhoto}
+                alt={user.displayName || 'Google account avatar'}
+                referrerPolicy="no-referrer"
+                className="w-9 h-9 rounded-full object-cover border border-purple-400/50 shrink-0"
+              />
+            ) : (
+              <div className="w-9 h-9 rounded-full bg-purple-600/35 border border-purple-400/50 flex items-center justify-center text-xs font-bold text-white shrink-0">
+                {initialLetter}
               </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-bold text-white truncate">
+                {user.displayName || 'Player'}
+              </div>
+              <div className="text-[11px] text-slate-400 truncate">{user.email}</div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onSignOut();
-              }}
-              aria-label="Sign out"
-              title="Sign Out"
-              className="w-8 h-8 rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-rose-300 flex items-center justify-center shrink-0 cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-            </button>
           </div>
 
           <div className="space-y-2">
@@ -206,12 +191,26 @@ export function MenuDrawer({
           </div>
         </div>
 
-        <div className="pt-4 border-t border-white/10 flex items-start gap-2 text-[11px] text-slate-400 leading-relaxed">
-          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-          <span>
-            100% safe device-calibrated starting settings. No hacks, modified files, or third-party
-            tools.
-          </span>
+        <div className="pt-3 border-t border-white/10 space-y-3">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onSignOut();
+            }}
+            className="w-full h-11 px-3.5 rounded-xl border border-rose-400/35 bg-rose-500/12 hover:bg-rose-500/20 hover:border-rose-400/60 flex items-center justify-center gap-2 text-sm font-bold text-rose-200 hover:text-white transition-all cursor-pointer"
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            <span>Logout</span>
+          </button>
+
+          <div className="flex items-start gap-2 text-[11px] text-slate-400 leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+            <span>
+              100% safe device-calibrated starting settings. No hacks, modified files, or third-party
+              tools.
+            </span>
+          </div>
         </div>
       </aside>
     </div>
