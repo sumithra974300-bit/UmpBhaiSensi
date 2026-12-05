@@ -79,9 +79,24 @@ export default function App() {
     telegram: false,
   });
 
+  const performAutoLogout = useCallback(() => {
+    setIsMenuOpen(false);
+    setPageView('generator');
+    setSocialUnlockState({youtube: false, instagram: false, telegram: false});
+    setAuthUser(null);
+    void signOut(auth).catch(() => {
+      // Best-effort cleanup during unload/offline transitions
+    });
+  }, []);
+
   // Listen to Firebase Auth state (gates entire app behind Google Sign-In)
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user && typeof navigator !== 'undefined' && !navigator.onLine) {
+        performAutoLogout();
+        setIsAuthReady(true);
+        return;
+      }
       setAuthUser(user);
       setIsAuthReady(true);
       if (user) {
@@ -91,7 +106,40 @@ export default function App() {
       }
     });
     return () => unsubscribe();
-  }, []);
+  }, [performAutoLogout]);
+
+  // Auto-logout when user goes offline, leaves the website (back/tab close), or restores from bfcache
+  useEffect(() => {
+    const handleOffline = () => {
+      if (auth.currentUser) {
+        performAutoLogout();
+      }
+    };
+
+    const handlePageHide = () => {
+      if (auth.currentUser) {
+        performAutoLogout();
+      }
+    };
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted && auth.currentUser) {
+        performAutoLogout();
+      }
+    };
+
+    window.addEventListener('offline', handleOffline);
+    window.addEventListener('pagehide', handlePageHide);
+    window.addEventListener('beforeunload', handlePageHide);
+    window.addEventListener('pageshow', handlePageShow);
+
+    return () => {
+      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('pagehide', handlePageHide);
+      window.removeEventListener('beforeunload', handlePageHide);
+      window.removeEventListener('pageshow', handlePageShow);
+    };
+  }, [performAutoLogout]);
 
   // Subscribe to user's Firestore saved profiles only when authenticated
   useEffect(() => {
