@@ -10,7 +10,7 @@ import {
   Smartphone,
   SlidersHorizontal,
 } from 'lucide-react';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {hasReliableHardwareBaseline} from '../engines/sensitivityEngine';
 import {SensitivityResult} from '../types/sensitivity';
 import {GameplayTipsSection} from './GameplayTipsSection';
@@ -63,6 +63,26 @@ export function ResultsPage({
 }: ResultsPageProps) {
   const [copiedAll, setCopiedAll] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [animProgress, setAnimProgress] = useState(0);
+
+  useEffect(() => {
+    setAnimProgress(0);
+    let rafId = 0;
+    const duration = 1150;
+    const startTime = performance.now();
+
+    const animate = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setAnimProgress(eased);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(animate);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [result.generatedAt, result.device.id, calibrationPass]);
 
   const {
     device,
@@ -248,8 +268,15 @@ export function ResultsPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {settings.map((item) => {
-                const pct = Math.round(
-                  ((item.recommended - scaleConfig.min) / (scaleConfig.max - scaleConfig.min)) * 100
+                const animatedValue = Math.round(item.recommended * animProgress);
+                const pct = Math.max(
+                  0,
+                  Math.min(
+                    100,
+                    ((item.recommended * animProgress - scaleConfig.min) /
+                      (scaleConfig.max - scaleConfig.min)) *
+                      100
+                  )
                 );
                 const isCopied = copiedKey === item.key;
 
@@ -291,7 +318,7 @@ export function ResultsPage({
 
                       <div className="flex items-baseline gap-2">
                         <span className="font-mono text-4xl font-bold text-white tabular-nums">
-                          {item.recommended}
+                          {animatedValue}
                         </span>
                         <span className="text-xs font-mono text-slate-400">
                           / {scaleConfig.max}
@@ -300,7 +327,7 @@ export function ResultsPage({
 
                       <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#7c3aed] via-[#9333ea] to-[#3b82f6] transition-all duration-300"
+                          className="h-full rounded-full bg-gradient-to-r from-[#7c3aed] via-[#9333ea] to-[#3b82f6]"
                           style={{width: `${pct}%`}}
                         />
                       </div>
@@ -372,7 +399,7 @@ export function ResultsPage({
 
                 <div className="flex items-baseline gap-3">
                   <span className="font-mono text-4xl font-bold text-white tabular-nums">
-                    {fireButton.recommendedPercent}%
+                    {Math.round(fireButton.recommendedPercent * animProgress)}%
                   </span>
                   <span className="text-xs sm:text-sm text-slate-300 tabular-nums">
                     Adjustment range: {fireButton.minPercent}% – {fireButton.maxPercent}%

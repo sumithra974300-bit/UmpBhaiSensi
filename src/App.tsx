@@ -1,6 +1,7 @@
 import {User, onAuthStateChanged, signOut} from 'firebase/auth';
 import {Loader2} from 'lucide-react';
 import {useCallback, useEffect, useMemo, useState} from 'react';
+import {GeneratingLoadingPage} from './components/GeneratingLoadingPage';
 import {GeneratorCard} from './components/GeneratorCard';
 import {Header} from './components/Header';
 import {LoginGatePage} from './components/LoginGatePage';
@@ -44,7 +45,7 @@ import {
   SensitivityResult,
 } from './types/sensitivity';
 
-type PageView = 'generator' | 'unlock' | 'results';
+type PageView = 'generator' | 'unlock' | 'loading' | 'results';
 
 export default function App() {
   const [authUser, setAuthUser] = useState<User | null>(null);
@@ -289,7 +290,7 @@ export default function App() {
         // Local profile remains available if network fails
       });
     }
-    setPageView('results');
+    setPageView('loading');
     scrollToTop();
   };
 
@@ -310,7 +311,14 @@ export default function App() {
         // Local profile remains available if network fails
       });
     }
+    setPageView('loading');
+    scrollToTop();
   };
+
+  const handleLoadingComplete = useCallback(() => {
+    setPageView('results');
+    scrollToTop();
+  }, [scrollToTop]);
 
   const handleOpenSavedProfile = (profile: SavedProfile) => {
     const nextPlatform: DevicePlatform =
@@ -424,6 +432,14 @@ export default function App() {
               setPageView('generator');
               scrollToTop();
             }}
+          />
+        )}
+
+        {pageView === 'loading' && activeResult && (
+          <GeneratingLoadingPage
+            selectedDevice={activeResult.device}
+            selectedGame={activeResult.gameEdition}
+            onComplete={handleLoadingComplete}
           />
         )}
 
